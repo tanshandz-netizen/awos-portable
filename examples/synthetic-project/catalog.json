@@ -1,0 +1,51 @@
+{
+  "providers": [
+    {
+      "providerInstanceId": "example-worker",
+      "canRunChildTask": true,
+      "constraints": [],
+      "models": [
+        {
+          "id": "gpt-6.2-luna",
+          "options": [
+            {
+              "id": "reasoningEffort",
+              "values": [
+                "low",
+                "medium"
+              ],
+              "default": "medium"
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol",
+          "options": [
+            {
+              "id": "reasoningEffort",
+              "values": [
+                "low",
+                "medium",
+                "high"
+              ],
+              "default": "medium"
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-astra",
+          "options": [
+            {
+              "id": "reasoningEffort",
+              "values": [
+                "medium",
+                "high"
+              ],
+              "default": "medium"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

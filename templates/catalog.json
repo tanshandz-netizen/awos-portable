@@ -1,0 +1,22 @@
+{
+  "parentThreadId": "EXAMPLE-LEAD-THREAD-ID",
+  "inheritedProviderInstanceId": "example-lead",
+  "inheritedModel": "example-lead-model",
+  "runtimeMode": "auto-accept-edits",
+  "interactionMode": "default",
+  "_note": "EXAMPLE catalog in the shape of a host capability listing. Replace with the real listing from your host before routing; nothing in this file is observed from a host.",
+  "providers": [
+    {
+      "providerInstanceId": "example-worker",
+      "driverKind": "example",
+      "displayName": "Example Worker",
+      "canRunChildTask": true,
+      "constraints": [],
+      "models": [
+        { "id": "gpt-6.2-luna", "options": [ { "id": "reasoningEffort", "values": ["low", "medium", "high"], "default": "low" } ] },
+        { "id": "gpt-6.2-sol", "options": [ { "id": "reasoningEffort", "values": ["low", "medium", "high", "xhigh"], "default": "low" } ] },
+        { "id": "gpt-6.2-astra", "options": [ { "id": "reasoningEffort", "values": ["low", "medium", "high", "xhigh", "max"], "default": "medium" } ] }
+      ]
+    }
+  ]
+}

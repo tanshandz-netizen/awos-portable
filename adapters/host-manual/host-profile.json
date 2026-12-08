@@ -1,0 +1,17 @@
+{
+  "schema": "awos-host-profile-v1",
+  "profile_id": "host-manual",
+  "kind": "manual",
+  "host": { "name": "manual / no host events", "tested_version": null, "note": "Degraded mode: a human or another tool dispatches Workers; receipts are entered as JSON. Nothing here is observed from a host." },
+  "provenance": {
+    "available": false,
+    "unavailable_reason": "no host thread listing is available in manual mode; provenance cannot be verified and is reported UNAVAILABLE (never PASS)"
+  },
+  "runtime_modes": {
+    "worker_allowed": ["approval-required", "auto-accept-edits", "auto"],
+    "forbidden_for_workers": {
+      "inherit": "inherit is forbidden",
+      "full-access": "full-access exception does not pass to workers"
+    }
+  }
+}

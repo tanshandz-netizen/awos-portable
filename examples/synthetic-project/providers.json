@@ -1,0 +1,19 @@
+{
+  "providers": {
+    "example-worker": {
+      "provider_instance": "example-worker",
+      "availability": "AVAILABLE_LIMITED",
+      "models": {
+        "gpt-6.2-luna": {
+          "run_history": "none"
+        },
+        "gpt-6.2-sol": {
+          "run_history": "none"
+        },
+        "gpt-6.2-astra": {
+          "run_history": "none"
+        }
+      }
+    }
+  }
+}

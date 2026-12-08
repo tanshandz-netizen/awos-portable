@@ -1,0 +1,27 @@
+{
+  "schema": "awos-host-profile-v1",
+  "profile_id": "host-t3",
+  "kind": "native",
+  "host": { "name": "T3 Code", "tested_version": "0.1.12", "note": "Field names and runtime-mode set as observed on this host version; other versions are UNKNOWN until re-verified." },
+  "provenance": {
+    "available": true,
+    "field_map": {
+      "thread_id": "threadId",
+      "parent_thread_id": "parentThreadId",
+      "provider": "providerInstanceId",
+      "model": "model",
+      "runtime_mode": "runtimeMode",
+      "relationship": "relationshipToParent",
+      "created_by": "createdBy"
+    },
+    "expected_relationship": "subagent",
+    "expected_created_by": "agent"
+  },
+  "runtime_modes": {
+    "worker_allowed": ["approval-required", "auto-accept-edits", "auto"],
+    "forbidden_for_workers": {
+      "inherit": "inherit is forbidden",
+      "full-access": "full-access exception does not pass to workers"
+    }
+  }
+}

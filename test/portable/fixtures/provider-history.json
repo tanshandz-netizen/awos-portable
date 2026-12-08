@@ -1,0 +1,8 @@
+{
+  "cases": [
+    {"case":"RV4","expect":"CONSISTENT","task_provider_instance":"example-worker","router_provider":"example-worker","authorized_providers":["example-worker"]},
+    {"case":"RV5","expect":"CONSISTENT","task_provider_instance":"example-aux","router_provider":"example-aux","authorized_providers":["example-aux"]},
+    {"case":"DS-T1","expect":"HISTORICAL_PROVIDER_RECORD_MISMATCH","task_provider_instance":"example-worker","router_provider":"example-aux","authorized_providers":["example-worker"]},
+    {"case":"DS-T2","expect":"HISTORICAL_PROVIDER_RECORD_MISMATCH","task_provider_instance":"example-aux","router_provider":"example-worker","authorized_providers":["example-aux"]}
+  ]
+}

@@ -1,0 +1,10 @@
+# Agent instructions
+
+Project root: <PROJECT_ROOT>
+Lead thread: <LEAD_THREAD_ID>
+
+- Follow the current Owner-authorized task order and its file allowlists.
+- Do not delegate, expand permissions, or modify files outside the task order.
+- Stop on unverifiable authority, conflict, unexpected retry, or uncertain execution.
+- New fees, credentials/accounts, scope expansion, cross-project access, irreversible actions, push/remote, and full-access for Workers require explicit Owner authorization.
+- Report status, summary, executedModel as host-reported, host IDs, changed files, checks, and limitations.

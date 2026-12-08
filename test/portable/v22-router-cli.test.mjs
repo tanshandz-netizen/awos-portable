@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, writeFile, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+
+const cli = fileURLToPath(new URL('../../cli/commands/v22-router-cli.mjs', import.meta.url));
+const catalog = fileURLToPath(new URL('fixtures/router/catalog.json', import.meta.url));
+const providers = fileURLToPath(new URL('fixtures/router/providers.json', import.meta.url));
+const request = {task_id:'AWOS-T',difficulty:'routine',risk:'low',size:'small',dependencies:'none',acceptance:'mechanical',needs_write:false};
+const auth = {providers:['example-worker'],models:['luna','sol','astra'],max_effort:'xhigh',runtime_modes:['approval-required','auto-accept-edits'],max_concurrency:1,valid_until_utc:'2030-01-01T00:00:00Z'};
+const run = args => { const p=spawnSync(process.execPath,[cli,...args],{encoding:'utf8'}); assert.equal(p.stderr,''); assert.equal(p.stdout.trim().split('\n').length,1); return {code:p.status,json:JSON.parse(p.stdout)}; };
+const fixture = async fn => {const dir=await mkdtemp(join(tmpdir(),'awos-router-'));try{const req=join(dir,'request.json'),authorization=join(dir,'auth.json'),ledger=join(dir,'ledger.json');await writeFile(req,JSON.stringify(request));await writeFile(authorization,JSON.stringify(auth));await writeFile(ledger,JSON.stringify({status:'READY',dispatch_count:0}));await fn({dir,req,authorization,ledger});}finally{await rm(dir,{recursive:true,force:true});}};
+const args = f => ['route','--request',f.req,'--catalog',catalog,'--providers',providers,'--authorization',f.authorization,'--now','2026-12-05T23:40:00Z'];
+
+test('help',()=>{const x=run(['--help']);assert.equal(x.code,0);assert.deepEqual(x.json,{ok:true,commands:['route','candidates']});});
+test('candidates',()=>{const x=run(['candidates','--catalog',catalog]);assert.equal(x.code,0);assert.equal(x.json.candidates.length,10);assert.equal(x.json.excluded.length,2);});
+test('route success',()=>fixture(async f=>{const x=run(args(f));assert.equal(x.code,0);assert.equal(x.json.decision.primary.model,'gpt-6-luna');}));
+test('route rejection exit 3',()=>fixture(async f=>{await writeFile(f.authorization,JSON.stringify({...auth,models:[]}));const x=run(args(f));assert.equal(x.code,3);assert.equal(x.json.code,'NO_ELIGIBLE_MODEL');}));
+test('ledger state',()=>fixture(async f=>{const x=run([...args(f),'--ledger-state',f.ledger]);assert.equal(x.code,0);await writeFile(f.ledger,JSON.stringify({status:'DISPATCHED',dispatch_count:1}));assert.equal(run([...args(f),'--ledger-state',f.ledger]).code,3);}));
+test('active dispatches',()=>fixture(async f=>{const x=run([...args(f),'--active-dispatches','1']);assert.equal(x.code,3);assert.equal(x.json.code,'CONCURRENCY_FULL');}));
+test('invalid input code 2',()=>fixture(async f=>{await writeFile(f.req,JSON.stringify({...request,task_id:'bad'}));const x=run(args(f));assert.equal(x.code,2);assert.equal(x.json.code,'INVALID_INPUT');}));
+test('bad catalog code 2',()=>fixture(async f=>{const bad=join(f.dir,'bad.json');await writeFile(bad,'{}');const a=args(f);a[a.indexOf('--catalog')+1]=bad;const x=run(a);assert.equal(x.code,2);assert.equal(x.json.code,'INVALID_INPUT');}));
+test('invalid JSON',()=>fixture(async f=>{await writeFile(f.req,'{');const x=run(args(f));assert.equal(x.code,2);assert.equal(x.json.code,'USAGE');}));
+test('relative path',()=>{const x=run(['candidates','--catalog','relative.json']);assert.equal(x.code,2);assert.equal(x.json.code,'USAGE');});
+test('missing file',()=>fixture(async f=>{const x=run(['candidates','--catalog',join(f.dir,'missing.json')]);assert.equal(x.code,2);}));
+test('missing option',()=>{const x=run(['route','--catalog',catalog]);assert.equal(x.code,2);assert.equal(x.json.code,'USAGE');});
+test('duplicate option',()=>{const x=run(['candidates','--catalog',catalog,'--catalog',catalog]);assert.equal(x.code,2);});
+test('unknown option',()=>{const x=run(['candidates','--catalog',catalog,'--extra','x']);assert.equal(x.code,2);});
+test('unknown command',()=>{const x=run(['unknown']);assert.equal(x.code,2);});
+test('bad active dispatches',()=>fixture(async f=>{const x=run([...args(f),'--active-dispatches','-1']);assert.equal(x.code,2);}));
+test('bad now',()=>fixture(async f=>{const a=args(f);a[a.indexOf('--now')+1]='yesterday';const x=run(a);assert.equal(x.code,2);assert.equal(x.json.code,'INVALID_INPUT');}));
+test('cli imports',async()=>{const source=await readFile(cli,'utf8');assert(!source.includes('node:child_process'));assert(!source.includes('process.env'));assert(!/\bfrom\s+['"](?!node:|\.\.\/\.\.\/core\/v22-router\.mjs)/.test(source));});

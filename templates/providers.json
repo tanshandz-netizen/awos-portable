@@ -1,0 +1,26 @@
+{
+  "schema": "awos-providers-v1",
+  "authority": "EXAMPLE provider status record. The Lead keeps this file current; every value below is a placeholder until you record real evidence.",
+  "updated_utc": "1970-01-01T00:00:00Z",
+  "enums": {
+    "availability": ["AVAILABLE", "AVAILABLE_LIMITED", "DEGRADED", "STOPPED_GATE", "DISABLED", "UNAVAILABLE", "UNKNOWN"],
+    "verification": ["VERIFIED", "PARTIAL", "UNKNOWN", "UNAVAILABLE"],
+    "note": "UNKNOWN is never recorded as zero."
+  },
+  "host": { "name": "EXAMPLE host", "version": "UNKNOWN", "catalog_observed": "UNKNOWN", "catalog_source": "UNKNOWN" },
+  "providers": {
+    "example_worker": {
+      "provider_instance": "example-worker",
+      "role": "Worker",
+      "availability": "UNKNOWN",
+      "stability": "UNKNOWN",
+      "auth": { "state": "UNKNOWN", "method": "UNKNOWN", "validity": "UNKNOWN", "cost_source": "UNKNOWN" },
+      "models": {
+        "gpt-6.2-luna": { "reasoning": ["low", "medium", "high"], "default": "low", "run_history": "none" },
+        "gpt-6.2-sol": { "reasoning": ["low", "medium", "high", "xhigh"], "default": "low", "run_history": "none" },
+        "gpt-6.2-astra": { "reasoning": ["low", "medium", "high", "xhigh", "max"], "default": "medium", "run_history": "none" }
+      }
+    }
+  },
+  "cost_record": { "unknown_is_not_zero": true, "lead_inference_cost": "UNKNOWN", "actual_token_or_balance_consumption": "UNAVAILABLE" }
+}

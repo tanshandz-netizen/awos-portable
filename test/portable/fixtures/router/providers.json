@@ -1,0 +1,19 @@
+{
+  "providers": {
+    "example-worker": {
+      "provider_instance":"example-worker", "availability":"AVAILABLE_LIMITED",
+      "models": {
+        "gpt-6.2-sol":{"run_history":"none"},
+        "gpt-6.2-astra":{"run_history":"none"},
+        "gpt-6.1-terra":{"run_history":"none","vision_input":"UNVERIFIED"},
+        "gpt-6.1-sol":{"run_history":"none"},
+        "gpt-6-astra":{"run_history":"none"},
+        "gpt-6-sol":{"run_history":"success"},
+        "gpt-6-luna":{"run_history":"success"},
+        "gpt-5.6-luna":{"run_history":"none"}
+      }
+    },
+    "example-aux":{"provider_instance":"example-aux","availability":"AVAILABLE","models":{"claude-sonnet-5-5":{"run_history":"none"}}},
+    "example-local":{"provider_instance":"example-local","availability":"STOPPED_GATE","models":{"deepseek-v4-flash":{"run_history":"none"}}}
+  }
+}

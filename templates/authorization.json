@@ -1,0 +1,26 @@
+{
+  "schema": "awos-authorization-v1",
+  "authorization_id": "AUTH-<PROJECT>-<STAGE>-001",
+  "task_id": "<TASK_ID>",
+  "granted_by": "Owner (a human; never a coordinator, reviewer or Worker)",
+  "recorded_by": "<Lead identity and host runtimeMode>",
+  "recorded_utc": "<UTC timestamp>",
+  "owner_statements": [
+    { "where": "<where the Owner said it>", "text_verbatim": "<the Owner's own words, quoted>", "meaning_recorded": "<what is covered>" }
+  ],
+  "scope": {
+    "task": "<TASK_ID>",
+    "worker": "<provider instance>",
+    "model": "<model id>",
+    "reasoning_effort": "<effort>",
+    "runtime_mode": "auto-accept-edits",
+    "write_paths": ["<exact path>"],
+    "delegations": 1,
+    "retries": 0,
+    "concurrency": 1,
+    "fallback": "none"
+  },
+  "valid_until_utc": "<UTC timestamp>",
+  "not_covered": ["full-access for Workers", "credentials or accounts", "new fees", "push or public release", "any path outside write_paths"],
+  "creates_new_owner_authority": false
+}

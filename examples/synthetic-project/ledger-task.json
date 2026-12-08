@@ -1,0 +1,29 @@
+{
+  "task_id": "AWOS-EXAMPLE-001",
+  "attempt": 1,
+  "authorization_id": "AUTH-EXAMPLE-001",
+  "authorization_valid_until_utc": "2030-12-31T00:00:00Z",
+  "target": {
+    "provider_instance": "example-worker",
+    "model": "gpt-6.2-luna",
+    "reasoning_effort": "low"
+  },
+  "runtime_mode": "approval-required",
+  "allowed_paths": [
+    "summary.txt"
+  ],
+  "retry_limit": 0,
+  "soft_timeout_minutes": 10,
+  "acceptance": [
+    "Output is present",
+    "Claims match input"
+  ],
+  "stop_conditions": [
+    "Authorization cannot be verified",
+    "Unexpected retry or uncertain outcome"
+  ],
+  "payload": {
+    "purpose": "synthetic demo only"
+  },
+  "created_utc": "2030-01-02T00:00:00Z"
+}

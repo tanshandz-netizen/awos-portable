@@ -1,0 +1,33 @@
+{
+  "plan_id": "PLAN-EXAMPLE-001",
+  "goal": "Prepare a small synthetic summary",
+  "concurrency": 1,
+  "packages": [
+    {
+      "id": "summary",
+      "title": "Prepare summary",
+      "mode": "worker",
+      "deliverable": "A short summary",
+      "acceptance": [
+        "Output is present",
+        "Claims match input"
+      ],
+      "depends_on": [],
+      "writes": [
+        "summary.txt"
+      ],
+      "reads": [
+        "request.json"
+      ],
+      "task_id": "AWOS-EXAMPLE-001",
+      "judgement": {
+        "difficulty": "routine",
+        "risk": "low",
+        "size": "small",
+        "dependencies": "none",
+        "acceptance": "mechanical",
+        "needs_write": true
+      }
+    }
+  ]
+}

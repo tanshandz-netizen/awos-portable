@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const cli = fileURLToPath(new URL('../../cli/commands/v22-planner-cli.mjs', import.meta.url));
+const J = { difficulty:'routine',risk:'low',size:'small',dependencies:'none',acceptance:'mechanical',needs_write:false };
+const pkg = (id, extra={}) => ({id,title:id,mode:'worker',task_id:`AWOS-${id}`,deliverable:id,acceptance:['ok'],judgement:J,...extra});
+const base = {plan_id:'PLAN-X',goal:'Goal',packages:[pkg('A'),pkg('B')]};
+const run = (...args) => { const p=spawnSync(process.execPath,[cli,...args],{encoding:'utf8'}); assert.equal(p.stderr,''); const lines=p.stdout.trim().split('\n'); assert.equal(lines.length,1,p.stdout); return {code:p.status,result:JSON.parse(lines[0])}; };
+let dir, planPath, statusesPath, judgementPath, badPath;
+test.before(async () => { dir=await mkdtemp(join(tmpdir(),'awos-planner-cli-')); planPath=join(dir,'plan.json'); statusesPath=join(dir,'statuses.json'); judgementPath=join(dir,'judgement.json'); badPath=join(dir,'bad.json'); await writeFile(planPath,JSON.stringify(base)); await writeFile(statusesPath,'{}'); await writeFile(judgementPath,JSON.stringify(J)); await writeFile(badPath,'{'); });
+test.after(async () => { await rm(dir,{recursive:true,force:true}); });
+
+test('help JSON one line', () => { const r=run('--help'); assert.equal(r.code,0); assert.deepEqual(r.result,{ok:true,commands:['plan','next','route-requests','suggest']}); });
+test('plan command', () => { const r=run('plan','--plan',planPath); assert.equal(r.code,0); assert.deepEqual(r.result.plan.order,['A','B']); });
+test('next command', () => { const r=run('next','--plan',planPath,'--statuses',statusesPath); assert.equal(r.code,0); assert.deepEqual(r.result.start,['A']); });
+test('route requests command', () => { const r=run('route-requests','--plan',planPath); assert.equal(r.code,0); assert.deepEqual(r.result.requests.map(x=>x.task_id),['AWOS-A','AWOS-B']); });
+test('suggest command', () => { const r=run('suggest','--judgement',judgementPath); assert.equal(r.code,0); assert.equal(r.result.mode,'direct'); });
+test('max concurrency option', () => { const r=run('plan','--plan',planPath,'--max-concurrency','2'); assert.equal(r.code,0); assert.equal(r.result.plan.max_concurrency,2); });
+test('invalid plan exits 3', async () => { const path=join(dir,'invalid.json'); await writeFile(path,JSON.stringify({...base,plan_id:'x'})); const r=run('plan','--plan',path); assert.equal(r.code,3); assert.equal(r.result.code,'INVALID_PLAN'); });
+test('next invalid plan exits 3', async () => { const path=join(dir,'invalid.json'); const r=run('next','--plan',path,'--statuses',statusesPath); assert.equal(r.code,3); assert.equal(r.result.code,'INVALID_PLAN'); });
+test('relative path rejected', () => { const r=run('plan','--plan','relative.json'); assert.equal(r.code,2); assert.equal(r.result.code,'USAGE'); });
+test('invalid JSON rejected', () => { const r=run('plan','--plan',badPath); assert.equal(r.code,2); assert.equal(r.result.code,'USAGE'); assert(!r.result.message.includes(dir)); });
+test('missing option rejected', () => { const r=run('plan'); assert.equal(r.code,2); assert.equal(r.result.code,'USAGE'); });
+test('duplicate option rejected', () => { const r=run('plan','--plan',planPath,'--plan',planPath); assert.equal(r.code,2); assert.equal(r.result.code,'USAGE'); });
+test('unknown option rejected', () => { const r=run('plan','--plan',planPath,'--other','x'); assert.equal(r.code,2); assert.equal(r.result.code,'USAGE'); });
+test('unknown command rejected', () => { const r=run('other'); assert.equal(r.code,2); assert.equal(r.result.code,'USAGE'); });
+test('bad number rejected', () => { for(const x of ['0','-1','1.2','NaN','9007199254740992']) { const r=run('plan','--plan',planPath,'--max-concurrency',x); assert.equal(r.code,2); } });
+test('malformed statuses rejected', async () => { const path=join(dir,'wrong-statuses.json'); await writeFile(path,JSON.stringify({A:'BAD'})); const r=run('next','--plan',planPath,'--statuses',path); assert.equal(r.code,2); assert.equal(r.result.code,'INVALID_INPUT'); });
+test('suggest invalid judgement rejected', async () => { const path=join(dir,'wrong-judgement.json'); await writeFile(path,'{}'); const r=run('suggest','--judgement',path); assert.equal(r.code,2); assert.equal(r.result.code,'INVALID_INPUT'); });
+test('missing input file error hides path', () => { const path=join(dir,'absent.json'); const r=run('plan','--plan',path); assert.equal(r.code,2); assert(!r.result.message.includes(path)); });

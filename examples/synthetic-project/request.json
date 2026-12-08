@@ -1,0 +1,9 @@
+{
+  "task_id": "AWOS-EXAMPLE-001",
+  "difficulty": "routine",
+  "risk": "low",
+  "size": "small",
+  "dependencies": "none",
+  "acceptance": "mechanical",
+  "needs_write": false
+}

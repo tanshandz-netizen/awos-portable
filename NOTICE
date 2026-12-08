@@ -1,0 +1,7 @@
+AWOS Portable
+Copyright (c) 2026 Zhoujun Ju. Licensed under the MIT License (see LICENSE).
+
+This package contains only original AWOS code and documents. It has no runtime dependencies
+and bundles no third-party code. It is not affiliated with or endorsed by any host product or
+model provider named in its documents; those names are used only to describe the tested
+host interface.
