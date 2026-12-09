@@ -4,7 +4,8 @@
   "files": {
     "LICENSE": "664ccb1e7558bddb0d0490da7c67409f9dab5c9df1e0d400e3b59ddad1c4d7ed",
     "NOTICE": "19c779a93893299571c9e43788fa41db33aeafa740375f56d6d6be55b88f2490",
-    "README.md": "e745f2fbb136c32e391c63a592d2c43cf2f6fc641e68055fbafb2b48002d5730",
+    "README.en.md": "360da3a44b54e5b22b3fcc67be7a8ea2d579eb0e3ecf6fbbe39b67974bdb05f6",
+    "README.md": "c5456e709f88c901eaabaf20c09282d27c880746a0d2a089c9e895525c8ce1aa",
     "VERSION": "a42caf4a54bbbe27aa45b6efbc6356c5e299b19763e728b6cdb7201b02ebbe36",
     "adapters/host-manual/README.md": "0b8bb179d2b181106b43eb5996dd4f49ed1c84a4ee1b33683a18478e7071b457",
     "adapters/host-manual/host-profile.json": "d14f5b59ba1464c65c0c2ab0625534510093a95c188034ed91acbec52d44680c",
